@@ -7,6 +7,7 @@
   <title>Договор</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="core.js"></script>
+  <script defer src="vendor/jsQR.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -36,7 +37,15 @@
     </section>
     <section class="panel tools" aria-label="Журнал и передача">
       <button id="journal-button" type="button" class="secondary" aria-expanded="false" aria-controls="journal">Открыть журнал</button>
+      <button id="receive" type="button" class="secondary">Принять с компьютера</button>
       <section id="journal" hidden><h2>Журнал</h2><p id="journal-empty">Журнал пуст</p><ol class="records" id="journal-list"></ol></section>
+      <section id="scanner" hidden>
+        <h2>Приём QR-кодов</h2>
+        <p id="receive-status" class="status" role="status">Ждём начало передачи</p>
+        <video id="camera" autoplay muted playsinline hidden></video>
+        <p id="progress"></p>
+        <button id="stop" type="button" class="secondary">Закрыть приём</button>
+      </section>
     </section>
   </main>
 </body>

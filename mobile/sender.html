@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Договор — передача на телефон</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="vendor/qrcode.js"></script>
+  <script defer src="sender.js"></script>
+  <style>canvas{display:block;width:min(100%,520px);height:auto;margin:14px auto;background:#fff;image-rendering:pixelated}#label{text-align:center;font-weight:700}</style>
+</head>
+<body>
+  <main>
+    <header class="masthead"><div class="brand"><span>Эксплуатация зданий</span><h1>Договор</h1></div></header>
+    <section class="panel">
+      <h2>Передача на телефон</h2>
+      <form id="sender">
+        <label>История с компьютера (history.json)<input type="file" id="history-file" accept=".json,application/json" required></label>
+        <label>Журнал с компьютера (journal.txt)<input type="file" id="journal-file" accept=".txt,text/plain" required></label>
+        <div class="buttons"><button class="primary" type="submit">Передать на телефон</button><button type="button" class="secondary" id="stop" disabled>Остановить</button></div>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+    <section class="panel" id="qr" hidden>
+      <canvas id="code" role="img" aria-label="QR-код передачи"></canvas>
+      <p id="label" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
