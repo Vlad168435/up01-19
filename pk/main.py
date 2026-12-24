@@ -1,9 +1,10 @@
 import os
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 from contract_calculator import clear_calculations, register_request
 from history_store import load_history
+from qr_transfer import transfer_to_phone
 
 TITLE = "Эксплуатация зданий «Договор»"
 
@@ -60,6 +61,8 @@ class MainWindow(tk.Tk):
             buttons, text="Очистить", command=self.clear_history, style="Main.TButton"
         )
         self.clear_button.pack(side="left", padx=(8, 0))
+        ttk.Button(buttons, text="Передать на телефон", command=self.transfer,
+                   style="Main.TButton").pack(side="left", padx=(8, 0))
         self.bind("<Return>", self.calculate)
         ttk.Label(form, textvariable=self.result, font=("Segoe UI", 13)).grid(
             row=7, column=0, columnspan=3, sticky="w", pady=(13, 5)
@@ -127,6 +130,12 @@ class MainWindow(tk.Tk):
 
     def clear_history(self):
         self.show_response(clear_calculations(self.employee.get()))
+
+    def transfer(self):
+        try:
+            transfer_to_phone()
+        except (OSError, ValueError) as error:
+            messagebox.showerror("Передача на телефон", str(error), parent=self)
 
 
 if __name__ == "__main__":
