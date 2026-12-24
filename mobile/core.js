@@ -1,5 +1,5 @@
 (function (root) {
-  const VERSION = "v0.2.0_dev";
+  const VERSION = "v0.2.1_dev";
   const maximum = 79228162514264337593543950335n;
   const rates = new Map([["базовый", 35n], ["полный", 62n]]);
 
